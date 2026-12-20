@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desk Chair Shortlist</title>
+<style>
+:root{--ink:#202821;--muted:#68736b;--line:#e4e8e1;--paper:#f6f7f2;--card:#fff;--green:#315c46;--sage:#e8efe7;--gold:#d8a84e}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:#e9eee7;padding:54px max(24px,calc((100% - 1180px)/2)) 38px;border-bottom:1px solid #dce4db}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:750;color:var(--green)}
+h1{font:500 clamp(34px,5vw,56px)/1.04 Georgia,serif;letter-spacing:-.04em;margin:12px 0}
+header p{max-width:650px;color:#56635a;margin:12px 0 0}
+main{max-width:1180px;margin:0 auto;padding:28px 24px 70px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 26px}
+input,select{border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:white;color:var(--ink);font:inherit}
+input{flex:1;min-width:220px}select{min-width:175px}
+.section{margin:38px 0 18px;display:flex;align-items:end;justify-content:space-between;gap:12px}
+.section h2{font:500 29px Georgia,serif;margin:0;letter-spacing:-.025em}
+.section p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;overflow:hidden;display:flex;flex-direction:column;min-width:0;box-shadow:0 2px 8px #1d30200a}
+.photo{height:235px;background:#eef1ec;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:contain;background:#f1f2ee}
+.photo .placeholder{padding:25px;text-align:center;color:#78857b;font-size:13px}
+.category{position:absolute;left:13px;top:13px;background:#ffffffed;border-radius:99px;padding:5px 9px;font-size:10px;font-weight:750;letter-spacing:.08em;text-transform:uppercase}
+.cardbody{padding:17px 18px 18px;display:flex;flex-direction:column;flex:1}
+.brand{color:var(--muted);font-size:12px;margin-bottom:3px}
+h3{font:500 21px/1.18 Georgia,serif;margin:0 0 9px;letter-spacing:-.02em}
+.rating{font-size:13px;color:#795d24;margin-bottom:14px}.rating span{color:var(--muted)}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.spec{background:#f6f8f4;border-radius:9px;padding:9px 10px}
+.spec small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.08em}
+.spec b{font-size:14px;font-weight:650}
+ul{padding-left:18px;margin:0 0 14px;color:#435047;font-size:13px}
+li{margin:5px 0}
+.extra{border-top:1px solid var(--line);padding-top:12px;margin-top:auto}
+.extra summary{font-size:12px;font-weight:700;color:var(--green);cursor:pointer;list-style:none}
+.extra summary:after{content:"＋";float:right}
+.extra[open] summary:after{content:"−"}
+.extra p{font-size:12px;color:var(--muted);margin:9px 0 0}
+.actions{display:flex;gap:8px;margin-top:15px}
+a.btn{display:inline-flex;text-decoration:none;justify-content:center;align-items:center;padding:10px 13px;border-radius:9px;font-size:12px;font-weight:700}
+.primary{background:var(--green);color:white}.secondary{border:1px solid var(--line);color:var(--green);background:white}
+.note{font-size:12px;color:var(--muted);margin:25px 0 0}
+.compare{overflow-x:auto;background:white;border:1px solid var(--line);border-radius:14px;margin-top:42px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px}
+th,td{padding:13px 15px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f1f5ef;color:#536156;font-size:11px;text-transform:uppercase;letter-spacing:.07em}
+td:first-child{font-weight:650;min-width:190px}
+tr:last-child td{border-bottom:0}
+.hidden{display:none!important}
+footer{border-top:1px solid var(--line);padding:20px 24px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){header{padding:38px 22px 30px}main{padding:22px 15px 50px}.cards{grid-template-columns:1fr}.photo{height:250px}.section{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Home office · chair research</div>
+  <h1>The desk chair shortlist</h1>
+  <p>Nine options, organized by style and compared on the things that matter most: recline, footrests, massage, ratings and practical product details.</p>
+</header>
+<main>
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Search chair, feature, brand…" aria-label="Search chairs">
+    <select id="sort" aria-label="Sort chairs">
+      <option value="default">Original order</option><option value="recline">Most recline</option><option value="rating">Highest rating</option><option value="reviews">Most reviews</option><option value="massage">Most massage points</option>
+    </select>
+  </div>
+  <div id="groups"></div>
+  <div class="section"><div><h2>At-a-glance comparison</h2><p>Quick scan of the core differences across all options.</p></div></div>
+  <div class="compare"><table><thead><tr><th>Chair</th><th>Recline</th><th>Massage / heat</th><th>Footrest</th><th>Rating</th><th>Review count</th></tr></thead><tbody id="tableBody"></tbody></table></div>
+</main>
+<footer>Personal chair comparison · Product photos are served by the retailer's image CDN where available.</footer>
+<script>
+const chairs=[
+{id:"katrein",group:"Massage chairs",brand:"Inbox Zero · Wayfair",name:"Katrein Heated Massage Executive Chair",url:"https://www.wayfair.com/furniture/pdp/inbox-zero-katrein-ergonomic-heated-massage-executive-chair-w010300862.html?piid=1504721129",img:"https://assets.wfcdn.com/im/24661487/resize-h1200-w1200%5Ecompr-r85/3714/371454455/Katrein+Ergonomic+Heated+Massage+Executive+Chair-1504721129.jpg",recline:130,massage:4,heat:true,rating:4.4,reviews:1075,notes:["4-point vibrating massage and heating", "5.5in high density foam seat cushion"],extra:"Wayfair’s Customers say summary highlights comfort, easy assembly and value, with the recline, footrest and supportive design frequently appreciated. Feedback on heat and massage is mixed: some customers find the massage too light or underpowered. Review sample shown on the listing varied around 1,000 reviews."},
+{id:"laurren",group:"Massage chairs",brand:"Latitude Run · Wayfair",name:"Laurren Reclining Massage Office Chair",url:"https://www.wayfair.com/furniture/pdp/latitude-run-laurren-reclining-office-chair-with-massage-ergonomic-executive-chair-with-foot-rest-w111355356.html?piid=1987002434",img:"https://assets.wfcdn.com/im/43451703/resize-h1200-w1200%5Ecompr-r85/4380/438062108/Laurren+Reclining+Office+Chair+with+Massage%2C+Ergonomic+Executive+Chair+with+Foot+Rest-1987002434.jpg",recline:135,massage:2,heat:true,rating:4.5,reviews:540,notes:["2-point vibrating massage and heating", "Double cushion design", "Armrests move forward and back"],extra:"Wayfair’s Customers say summary highlights comfort, sturdy build quality and straightforward assembly. Reviewers appreciate the built-in massager and reclining options, while some mention a short USB power cord and a footrest that feels flimsy."},
+{id:"wildon",group:"Massage chairs",brand:"Wildon Home · Wayfair",name:"6-Point Vibration Massage Executive Chair",url:"https://www.wayfair.com/furniture/pdp/wildon-home-massage-ergonomic-office-chair-with-6-points-vibration-lumbar-heating-and-foot-rest-for-heavy-people-300lbs-reclining-managerial-chairs-w115310672.html?piid=1052669935",img:"https://assets.wfcdn.com/im/06908474/resize-h800-w800%5Ecompr-r85/4894/489421917/Massage%2BErgonomic%2BOffice%2BChair%2Bwith%2B6%2BPoints%2BVibration%2B%26%2BLumbar%2BHeating%2Band%2BFoot%2BRest%2Bfor%2BHeavy%2BPeople%2B300lbs%2BReclining%2BManagerial%2BChairs-1052669935.jpg",recline:130,massage:6,heat:true,rating:4.5,reviews:68,notes:["6-point vibrating massage and lumbar heating","Thick padded seat", "Armrests move forward and back"],extra:"Wayfair’s Customers say summary highlights comfort during long workdays, reliable construction and straightforward setup. Customers appreciate the adjustable footrest, massage and heating features, though some describe the vibration as basic and say the power cord can get in the way."},
+{id:"ebern",group:"Other reclining chairs",brand:"Ebern Designs · Wayfair",name:"4-Position Faux Leather Reclining Chair",url:"https://www.wayfair.com/furniture/pdp/ebern-designs-reclining-office-chair-with-faux-leather-upholstery-4-position-backrest-and-retractable-footrest-w121047112.html?piid=1906959184",img:"https://assets.wfcdn.com/im/73282490/resize-h800-w800%5Ecompr-r85/4586/458609124/Reclining%2BOffice%2BChair%2Bwith%2BFaux%2BLeather%2BUpholstery%2C%2B4%2BPosition%2BBackrest%2Band%2BRetractable%2BFootrest%2C%2BBeige-1906959184.jpg",recline:180,massage:0,heat:false,rating:5,reviews:7,notes:["4 position recline", "Includes extra lumbar pillow"],extra:"Available Wayfair customer feedback is positive about comfort, sturdiness and appearance. One reviewer says the recline works smoothly and the footrest slides out easily. The listing has only 7 reviews, so this is a very small sample rather than a broad consensus."},
+{id:"waldene",group:"Other reclining chairs",brand:"17 Stories · Wayfair",name:"Waldene Executive Chair with Headrest",url:"https://www.wayfair.com/furniture/pdp/17-stories-waldene-conference-chair-with-headrest-w100164992.html?piid=427722231",img:"https://assets.wfcdn.com/im/70926321/resize-h1200-w1200%5Ecompr-r85/4707/470797468/Executive+Home+Office+Chairs+with+Footrest+-427722231.jpg",recline:135,massage:0,heat:false,rating:4.9,reviews:17,notes:["6.5in 'cloud-like' spring cushion", "Armrests move up and down", "Adjustable headrest angles", "Includes extra lumbar pillow"],extra:"Wayfair’s Customers say summary highlights exceptional comfort, plush cushioning and a supportive high back. Reviewers also praise the chair’s appearance, material and solid construction. The review sample is small (about 14–17 reviews, depending on the listing variant)."},
+{id:"efomao",group:"Other reclining chairs",brand:"Efomao · Amazon",name:"Efomao Executive Office Chair",url:"https://www.amazon.com/dp/B0GK5R4T5Q",img:"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81GZ+Iu8C2L._AC_SL1500_.jpg",recline:135,massage:0,heat:false,rating:4.3,reviews:3563,notes:["Armrests move up and down", "'Sofa-like' comfort "],extra:"Amazon Customers say: buyers describe the chair as very comfortable, durable and attractive, with good quality and easy assembly. The footrest is appreciated, with one customer calling it a game changer. Cushioning feedback is mixed: some say the padding is just right, while others find it uncomfortable. Reviewers like the recline, but some say the chair leans farther back on its own. Opinions on value are mixed, and the height adjusts easily; the armrests are not adjustable."},
+{id:"flexispot",group:"Other reclining chairs",brand:"FLEXISPOT · Amazon",name:"FLEXISPOT Office Chair",url:"https://www.amazon.com/dp/B0GQ6V59MC",img:"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61-ZitjsiIL._AC_SL1500_.jpg",recline:165,massage:0,heat:false,rating:4.4,reviews:65,notes:["Plush seat cushion", "Includes extra lumbar pillow"],extra:"Customers find this office chair great, with quality exactly as expected, and describe it as very sturdy and comfort at its best. One customer notes it reclines perfectly, and assembly is easy as it came almost totally pre-assembled. Regarding firmness, one customer finds it plush enough for long sitting sessions, while another feels it is too firm."},
+{id:"gtplayer",group:"Gaming-like chairs",brand:"GTPLAYER · Amazon",name:"GTPLAYER Office Chair",url:"https://www.amazon.com/dp/B0H83FZ7MM",img:"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71Ee4ykbWEL._AC_SL1500_.jpg",recline:135,massage:0,heat:false,rating:4.4,reviews:1532,notes:["Pocket spring support"],extra:"Customers find this gaming chair good quality and very easy to put together with clear instructions, but many report parts fell apart or broke after 3 months. Some find the seat and armrest cushioning soft, while others say it is not very comfortable. Some consider it absolutely worth it, while others say not worth $100. Some highlight great back support, though one notes poor lumbar support, and the recline works smoothly for some while others report it keeps leaning to one side. Some find it very sturdy, while others call it extremely weak."},
+{id:"inboxgaming",group:"Gaming-like chairs",brand:"Inbox Zero · Wayfair",name:"Faux Leather Gaming Executive Chair",url:"https://www.wayfair.com/furniture/pdp/inbox-zero-faux-leather-ergonomic-executive-office-chair-computer-chair-with-footrest-gfbn1122.html?piid=129847036",img:"https://assets.wfcdn.com/im/62312686/resize-h800-w800%5Ecompr-r85/4613/461320104/Ergonomic%2BOffice%2BGaming%2BChair%2BWith%2BAdjustable%2BArmrests%2B%26%2BRetractable%2BFootrest-129847036.jpg",recline:160,massage:0,heat:false,rating:4.6,reviews:47,notes:["Foam-padded seat cushion"],extra:"Wayfair’s Customers say summary highlights soft faux-leather upholstery, plush comfort and the high back. Reviewers appreciate the pull-out footrest and smooth recline, and generally find setup straightforward. The listing also notes that the shade suits office spaces."}
+];
+const groupOrder=["Massage chairs","Other reclining chairs","Gaming-like chairs"];
+const search=document.querySelector("#search"),sort=document.querySelector("#sort");
+function card(c){const photo=c.img?`<img src="${c.img}" alt="${c.name}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\\'placeholder\\'>Product image could not be loaded.<br>Open the retailer listing to view photos.</div>'">`:`<div class="placeholder">Amazon product photo unavailable in this preview.<br>Open the listing for current images.</div>`;
+return `<article class="card" data-id="${c.id}"><div class="photo">${photo}</div><div class="cardbody"><div class="brand">${c.brand}</div><h3>${c.name}</h3><div class="rating">★ ${c.rating.toFixed(1)} <span>· ${c.reviews.toLocaleString()} reviews</span></div><div class="specs"><div class="spec"><small>Recline</small><b>${c.recline}°</b></div><div class="spec"><small>Massage</small><b>${c.massage?c.massage+" points":"N/A"}</b></div><div class="spec"><small>Heating</small><b>${c.heat?"Yes":"N/A"}</b></div><div class="spec"><small>Footrest</small><b>Included</b></div></div><ul>${c.notes.map(n=>`<li>${n}</li>`).join("")}</ul><details class="extra"><summary>Customer review summary</summary><p>${c.extra}</p></details><div class="actions"><a class="btn primary" href="${c.url}" target="_blank" rel="noopener">View retailer listing ↗</a></div></div></article>`}
+function render(){let q=search.value.toLowerCase();let filtered=chairs.filter(c=>(c.name+" "+c.brand+" "+c.group+" "+c.notes.join(" ")+" "+c.extra).toLowerCase().includes(q));let mode=sort.value;
+if(mode!=="default")filtered.sort((a,b)=>mode==="recline"?b.recline-a.recline:mode==="rating"?b.rating-a.rating:mode==="reviews"?b.reviews-a.reviews:b.massage-a.massage);
+let root=document.querySelector("#groups");root.innerHTML="";
+groupOrder.forEach(g=>{let list=filtered.filter(c=>c.group===g);if(!list.length)return;let section=document.createElement("section");section.innerHTML=`<div class="section"><div><h2>${g}</h2><p>${list.length} option${list.length===1?"":"s"} in this group</p></div></div><div class="cards">${list.map(card).join("")}</div>`;root.append(section)});
+document.querySelector("#tableBody").innerHTML=filtered.map(c=>`<tr><td>${c.name}</td><td>${c.recline}°</td><td>${c.massage?c.massage+"-point vibration"+(c.heat?" + heat":""):"—"}</td><td>Yes</td><td>★ ${c.rating.toFixed(1)}</td><td>${c.reviews.toLocaleString()}</td></tr>`).join("");
+}
+search.addEventListener("input",render);sort.addEventListener("change",render);render();
+</script>
+</body></html>
